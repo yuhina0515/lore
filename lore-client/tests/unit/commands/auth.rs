@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Epic Games, Inc.
+// SPDX-FileCopyrightText: 2026 yuhina0515
 // SPDX-License-Identifier: MIT
 use std::collections::HashMap;
 
@@ -25,4 +26,16 @@ fn resolve_user_ids_keeps_resolved_names_when_command_fails() {
         names,
         HashMap::from([("alice".to_string(), "Alice".to_string())])
     );
+}
+
+#[test]
+fn resolve_user_ids_runs_no_command_without_ids() {
+    let mut ran = false;
+    let names = resolve_user_ids_with(LoreGlobalArgs::default(), Vec::new(), |_, _, _| {
+        ran = true;
+        0
+    });
+
+    assert!(!ran);
+    assert!(names.is_empty());
 }
